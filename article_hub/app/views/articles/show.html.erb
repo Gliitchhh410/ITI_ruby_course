@@ -1,0 +1,15 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @article %>
+
+<div>
+  <%if user_signed_in? && !current_user.articles.include?(@article)%>
+    <%= button_to "Report this Article", report_article_path(@article), method: :post %>
+  <%end%>
+  <% if user_signed_in? && current_user.articles.include?(@article) %>
+    <%= link_to "Edit this article", edit_article_path(@article) %> |
+    <%= button_to "Destroy this article", @article, method: :delete %> |
+  <% end %>
+  
+  <%= link_to "Back to articles", articles_path %>
+</div>
